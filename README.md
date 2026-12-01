@@ -1,9 +1,12 @@
-# 끝말잇기 · 오목 온라인
+# 끝말잇기 · 오목 · 체스 온라인
 
 아무 브라우저에서나 로그인 없이 바로 하는 웹게임 모음이에요. 서버 설정도 필요 없어요.
 
 - 끝말잇기: https://teddy140409.github.io/kkeut/
-- 오목: https://teddy140409.github.io/kkeut/#omok (첫 화면 위쪽에서 끝말잇기/오목을 골라요)
+- 오목: https://teddy140409.github.io/kkeut/#omok
+- 체스: https://teddy140409.github.io/kkeut/#chess
+
+첫 화면 위쪽에서 끝말잇기 / 오목 / 체스를 골라요.
 
 ## 끝말잇기
 
@@ -19,11 +22,19 @@
 - **한 기기에서 둘이**: 화면 하나로 번갈아 두기
 - **쌍삼 금지** 켜고 끄기 (다섯을 만드는 수는 예외)
 
+## 체스
+
+- **컴퓨터와 대결**: 쉬움·보통·어려움, 백(먼저)·흑(나중) 선택, 무르기, 판 뒤집기
+- **친구와 온라인**: 방 코드로 두 사람이 대결, 나머지는 관전. 한 수 제한 30초~5분, 판마다 백흑 교대. 받은 수는 모두 규칙 검사 후 반영
+- **한 기기에서 둘이**: 화면 하나로 번갈아 두기 (차례마다 판 돌리기 선택)
+- 캐슬링·앙파상·프로모션(퀸·룩·비숍·나이트 선택), 체크메이트·스테일메이트·기물 부족·3회 반복·50수 규칙
+
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 끝말잇기와 오목 (화면, 게임 로직, 컴퓨터용 단어장) |
+| `index.html` | 끝말잇기·오목·체스 (화면, 게임 로직, 컴퓨터용 단어장, 체스 컴퓨터) |
+| `lib/chess.js` | 체스 규칙 판정 라이브러리 [chess.js](https://github.com/jhlywa/chess.js) 1.4.0 (BSD-2-Clause, `lib/chess.js.LICENSE.txt`) |
 | `omok.html` | 예전 오목 주소를 `index.html#omok`으로 넘겨 주는 파일 |
 | `words.txt` | 사전 검사용 낱말 목록 (표준국어대사전 명사·명사구 272,785개) |
 | `firebase-config.js` | (선택) 회원가입·랭킹을 켤 때만 채우는 설정. 비워 두면 그 기능만 숨겨져요 |
@@ -59,3 +70,4 @@
 
 - 낱말 목록: 국립국어원 「표준국어대사전」 (https://stdict.korean.go.kr), [spellcheck-ko/korean-dict-nikl-stdict](https://github.com/spellcheck-ko/korean-dict-nikl-stdict) 배포본에서 명사 표제어만 뽑음. 크리에이티브 커먼즈 저작자표시-동일조건변경허락 2.0 대한민국 라이선스(CC BY-SA 2.0 KR). 그래서 `words.txt`도 같은 라이선스를 따라요.
 - 실시간 통신: [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT)
+- 체스 규칙: [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause)
