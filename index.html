@@ -169,6 +169,11 @@ form.say input:disabled{opacity:.45}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
+.gnav{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:999px}
+.gnav a{color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+.gnav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.hr2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.top{flex-wrap:wrap}.hr2{width:100%;justify-content:space-between}}
 .link{border:0;background:none;color:var(--grid);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 2px}
 .stackf small{font-size:13px}
 .idline{font-size:14px;color:var(--muted)}
@@ -178,7 +183,8 @@ form.say input:disabled{opacity:.45}
 <body>
 <header class="band"><div class="wrap top">
   <div><h1>끝말<span>잇기</span></h1><p class="sub">컴퓨터와 겨루거나, 방 코드로 친구와 실시간 대결. 로그인 없이도 돼요.</p></div>
-  <button id="acctBtn" class="chip" aria-label="계정"><span class="av" id="acctAv">?</span><span id="acctTx">확인 중…</span></button>
+  <div class="hr2"><nav class="gnav" aria-label="게임 고르기"><a href="./" aria-current="page">끝말잇기</a><a href="omok.html">오목</a></nav>
+  <button id="acctBtn" class="chip" aria-label="계정"><span class="av" id="acctAv">?</span><span id="acctTx">확인 중…</span></button></div>
 </div></header>
 
 <main class="band"><div class="wrap home">
