@@ -3,7 +3,7 @@
 아무 브라우저에서나 로그인 없이 바로 하는 웹게임 모음이에요. 서버 설정도 필요 없어요.
 
 - 끝말잇기: https://teddy140409.github.io/kkeut/
-- 오목: https://teddy140409.github.io/kkeut/omok.html
+- 오목: https://teddy140409.github.io/kkeut/#omok (첫 화면 위쪽에서 끝말잇기/오목을 골라요)
 
 ## 끝말잇기
 
@@ -23,8 +23,8 @@
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 끝말잇기 (화면, 게임 로직, 컴퓨터용 단어장) |
-| `omok.html` | 오목 |
+| `index.html` | 끝말잇기와 오목 (화면, 게임 로직, 컴퓨터용 단어장) |
+| `omok.html` | 예전 오목 주소를 `index.html#omok`으로 넘겨 주는 파일 |
 | `words.txt` | 사전 검사용 낱말 목록 (표준국어대사전 명사·명사구 272,785개) |
 | `firebase-config.js` | (선택) 회원가입·랭킹을 켤 때만 채우는 설정. 비워 두면 그 기능만 숨겨져요 |
 | `database.rules.json` | (선택) 위 기능을 켤 때 쓰는 Firebase 보안 규칙 |
