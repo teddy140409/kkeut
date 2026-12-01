@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "users": {
+      ".read": true,
+      ".indexOn": ["best", "wins", "onWins"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        ".validate": "newData.hasChildren(['nick', 'wins', 'best', 'games', 'onWins', 'onGames', 'created'])",
+        "nick": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 10" },
+        "wins": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "best": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "games": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "onWins": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "onGames": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "created": { ".validate": "newData.isNumber()" },
+        "updated": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "nicks": {
+      ".read": true,
+      "$nick": {
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid && !newData.exists()))"
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && $code.matches(/^[0-9]{4}$/)",
+        "players": {
+          "$pid": {
+            ".write": "auth != null && auth.uid === $pid && $code.matches(/^[0-9]{4}$/)",
+            ".validate": "newData.hasChildren(['nick', 't']) && newData.child('nick').isString() && newData.child('nick').val().length <= 12"
+          }
+        },
+        "state": {
+          ".write": "auth != null && $code.matches(/^[0-9]{4}$/) && root.child('rooms').child($code).child('players').child(auth.uid).exists()",
+          ".validate": "newData.hasChildren(['gid', 'seq', 'status', 'players', 'words', 'turn'])"
+        }
+      }
+    }
+  }
+}
